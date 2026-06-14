@@ -1,0 +1,5 @@
+.next/
+.test-dist/
+.npm-cache/
+node_modules/
+*.tsbuildinfo
