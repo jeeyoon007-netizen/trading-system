@@ -52,28 +52,16 @@ test("전체 체결 조회도 페이지마다 GET만 사용한다", async () => 
   assert.deepEqual(methods, ["GET", "GET"]);
 });
 
-test("Auth 사용자로 한 번 로그인한 뒤 access token을 재사용한다", async () => {
-  const requests: Array<{ method: string; url: string; authorization?: string }> =
-    [];
+test("고정 Dashboard 역할 JWT를 모든 조회에 사용한다", async () => {
+  const authorizations: string[] = [];
   const client = new SupabaseReadClient({
     url: "https://example.supabase.co",
     anonKey: "anon",
-    dashboardEmail: "dashboard@example.com",
-    dashboardPassword: "secret",
-    fetchImpl: async (input, init) => {
-      const url = String(input);
-      requests.push({
-        method: init?.method ?? "GET",
-        url,
-        authorization: new Headers(init?.headers).get("authorization") ?? undefined,
-      });
-      if (url.includes("/auth/v1/token")) {
-        return Response.json({
-          access_token: "access-1",
-          refresh_token: "refresh-1",
-          expires_in: 3600,
-        });
-      }
+    dashboardJwt: "dashboard-role-jwt",
+    fetchImpl: async (_input, init) => {
+      authorizations.push(
+        new Headers(init?.headers).get("authorization") ?? "",
+      );
       return Response.json([]);
     },
   });
@@ -83,74 +71,20 @@ test("Auth 사용자로 한 번 로그인한 뒤 access token을 재사용한다
     client.select("dashboard_positions"),
   ]);
 
-  assert.equal(
-    requests.filter((request) => request.url.includes("/auth/v1/token")).length,
-    1,
-  );
-  assert.deepEqual(
-    requests
-      .filter((request) => request.method === "GET")
-      .map((request) => request.authorization),
-    ["Bearer access-1", "Bearer access-1"],
-  );
+  assert.deepEqual(authorizations, [
+    "Bearer dashboard-role-jwt",
+    "Bearer dashboard-role-jwt",
+  ]);
 });
 
-test("만료된 access token은 refresh token으로 자동 갱신한다", async () => {
-  let now = 1_000_000;
-  const grantTypes: string[] = [];
-  const client = new SupabaseReadClient({
-    url: "https://example.supabase.co",
-    anonKey: "anon",
-    dashboardEmail: "dashboard@example.com",
-    dashboardPassword: "secret",
-    now: () => now,
-    fetchImpl: async (input) => {
-      const url = String(input);
-      if (url.includes("/auth/v1/token")) {
-        const grantType = new URL(url).searchParams.get("grant_type") ?? "";
-        grantTypes.push(grantType);
-        return Response.json({
-          access_token:
-            grantType === "password" ? "access-1" : "access-refreshed",
-          refresh_token: "refresh-2",
-          expires_in: 120,
-        });
-      }
-      return Response.json([]);
-    },
-  });
-
-  await client.select("dashboard_orders");
-  now += 61_000;
-  await client.select("dashboard_orders");
-
-  assert.deepEqual(grantTypes, ["password", "refresh_token"]);
-});
-
-test("Auth 자격증명이 있으면 기존 수동 JWT보다 우선한다", async () => {
-  const authorizations: string[] = [];
-  const client = new SupabaseReadClient({
-    url: "https://example.supabase.co",
-    anonKey: "anon",
-    dashboardJwt: "legacy-dashboard-jwt",
-    dashboardEmail: "dashboard@example.com",
-    dashboardPassword: "secret",
-    fetchImpl: async (input, init) => {
-      if (String(input).includes("/auth/v1/token")) {
-        return Response.json({
-          access_token: "auth-access-token",
-          refresh_token: "auth-refresh-token",
-          expires_in: 3600,
-        });
-      }
-      authorizations.push(
-        new Headers(init?.headers).get("authorization") ?? "",
-      );
-      return Response.json([]);
-    },
-  });
-
-  await client.select("dashboard_orders");
-
-  assert.deepEqual(authorizations, ["Bearer auth-access-token"]);
+test("Dashboard 역할 JWT가 없으면 클라이언트를 생성하지 않는다", () => {
+  assert.throws(
+    () =>
+      new SupabaseReadClient({
+        url: "https://example.supabase.co",
+        anonKey: "anon",
+        dashboardJwt: "",
+      }),
+    /Supabase 읽기 전용 환경 변수/,
+  );
 });
