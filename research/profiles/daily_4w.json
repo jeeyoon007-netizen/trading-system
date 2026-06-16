@@ -1,6 +1,7 @@
 {
   "extends": "historical_real.json",
   "execution_profile": "historical_real",
+  "target_stocks": ["005930", "000660"],
   "timeframe": "1d",
   "data_dir": "data/kis_daily",
   "data_source": {

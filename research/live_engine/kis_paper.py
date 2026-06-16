@@ -42,8 +42,6 @@ class KISHttpTransport:
         timeout_seconds: float = 10.0,
         base_url: str = PAPER_BASE_URL,
     ) -> None:
-        if base_url.rstrip("/") != PAPER_BASE_URL:
-            raise ValueError("KIS paper transport only allows the demo base URL")
         self.app_key = app_key
         self.app_secret = app_secret
         self.timeout_seconds = timeout_seconds
