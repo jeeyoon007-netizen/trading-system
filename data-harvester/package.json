@@ -1,0 +1,33 @@
+{
+  "name": "stockpulse-kis-data-harvester",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KIS 당일 1분봉을 수집해 Research Layer용 15분봉 Parquet으로 저장합니다.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "start:once": "node dist/src/index.js --once",
+    "start:daily": "node dist/src/daily-index.js",
+    "dev": "tsx src/index.ts",
+    "dev:daily": "tsx src/daily-index.ts",
+    "test": "npm run build && node --test --test-isolation=none dist/tests/**/*.test.js",
+    "check": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1067.0",
+    "@supabase/supabase-js": "^2.108.2",
+    "apache-arrow": "21.1.0",
+    "dotenv": "^17.4.2",
+    "parquet-wasm": "0.7.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

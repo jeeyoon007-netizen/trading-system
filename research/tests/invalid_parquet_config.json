@@ -1,0 +1,26 @@
+{
+  "target_stocks": ["TEST"],
+  "timeframe": "15m",
+  "data_dir": "tests/invalid_data",
+  "output_dir": "outputs",
+  "market_analysis": {
+    "sector_map": {
+      "TEST": "test"
+    },
+    "kospi_proxy_codes": ["TEST"]
+  },
+  "wfo": {
+    "in_sample_months": 1,
+    "out_of_sample_months": 1,
+    "min_trades_per_window": 1,
+    "min_oos_windows": 3,
+    "purge_bars": 0,
+    "embargo_bars": 0,
+    "parameter_grid": [
+      {
+        "stop_loss_atr_multiplier": 2.0,
+        "take_profit_atr_multiplier": 3.0
+      }
+    ]
+  }
+}

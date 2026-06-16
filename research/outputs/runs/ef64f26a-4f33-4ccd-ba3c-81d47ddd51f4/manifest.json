@@ -1,0 +1,82 @@
+{
+  "run_id": "ef64f26a-4f33-4ccd-ba3c-81d47ddd51f4",
+  "status": "success",
+  "success": true,
+  "started_at": "2026-06-10T23:42:56.779240+09:00",
+  "finished_at": "2026-06-10T23:43:18.475308+09:00",
+  "config_hash": "6065b331afcd54106bdc120ecd814c9c840281da4c8e05bb2ee547fd2f15f2da",
+  "data_hash": "b940830d5372f5ff2a34c6feb0dd235cde54bb28c4965330fe4775dbfa4d54ad",
+  "data_manifest": [
+    {
+      "stock_code": "005930",
+      "path": "data/raw/005930/15m.parquet",
+      "size": 117802,
+      "sha256": "6efccd780e94e32db2b8085e9b989be2a6527fd6245947f14e0f3f22cdac0404"
+    },
+    {
+      "stock_code": "000660",
+      "path": "data/raw/000660/15m.parquet",
+      "size": 116591,
+      "sha256": "f7d0e658eec8d01fb003ff61d14594b8432beee9c0ef0ccb1b95a74d7fa2ba2d"
+    },
+    {
+      "stock_code": "035720",
+      "path": "data/raw/035720/15m.parquet",
+      "size": 117418,
+      "sha256": "c4ee45755ce96f6b2d07b8547767c8d98b1b369d2e82be1385d51196915bc221"
+    },
+    {
+      "stock_code": "035420",
+      "path": "data/raw/035420/15m.parquet",
+      "size": 117700,
+      "sha256": "ce2934fbb12b41d041a7211a10a79a4fdc79803ed3ee930315017d01e9c9926a"
+    },
+    {
+      "stock_code": "051910",
+      "path": "data/raw/051910/15m.parquet",
+      "size": 117623,
+      "sha256": "2f4980befecd0e3eb003a3e8c979fe2e42d75c0f398a90a125476427504010cd"
+    },
+    {
+      "stock_code": "006400",
+      "path": "data/raw/006400/15m.parquet",
+      "size": 117792,
+      "sha256": "e87a9112092303877f95776bbdcfadb0f72ffe3dd5ed5ae77784dd59d9fe52ad"
+    },
+    {
+      "stock_code": "068270",
+      "path": "data/raw/068270/15m.parquet",
+      "size": 119208,
+      "sha256": "a168c6eef8a67bbdaf6f1e6fafbdd79dc12ca046911381a7f3084b20a7bb6aed"
+    },
+    {
+      "stock_code": "028260",
+      "path": "data/raw/028260/15m.parquet",
+      "size": 116875,
+      "sha256": "9230c30dfb4ca146a86fcbdbac4dfa54c38fb2d6bd9487e57bce3f76b5e1e8ab"
+    },
+    {
+      "stock_code": "105560",
+      "path": "data/raw/105560/15m.parquet",
+      "size": 117994,
+      "sha256": "38c085c662a7beb9b3021936229b66b2462b9243eb7797f0e430ebf0c50e3552"
+    },
+    {
+      "stock_code": "055550",
+      "path": "data/raw/055550/15m.parquet",
+      "size": 117644,
+      "sha256": "d53e923c21bf09aa5a389c8f46ab9e0eaf53eaa1e2562865114a1e9eb0a74b3f"
+    }
+  ],
+  "metrics": {
+    "trades": 236,
+    "wfo_windows": 4,
+    "valid_oos_windows": 2,
+    "oos_trades": 101,
+    "initial_capital": 100000000.0,
+    "final_capital": 95741413.26415843,
+    "sharpe": -8.934109369590649,
+    "mdd": 0.04258586735841572,
+    "strategy_approved": false
+  }
+}

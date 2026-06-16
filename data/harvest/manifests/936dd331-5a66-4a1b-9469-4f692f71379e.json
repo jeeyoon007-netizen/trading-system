@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "936dd331-5a66-4a1b-9469-4f692f71379e",
+  "environment": "demo",
+  "status": "success",
+  "started_at": "2026-06-16T14:55:28.170Z",
+  "finished_at": "2026-06-16T14:56:10.009Z",
+  "stocks": [
+    {
+      "status": "success",
+      "stock_code": "000660",
+      "query_range": {
+        "from": "2025-06-16T00:00:00.000Z",
+        "to": "2026-06-16T00:00:00.000Z"
+      },
+      "fetched_rows": 245,
+      "completed_bars": 245,
+      "raw_path": "datasets/raw/KIS_OPEN_API/000660/1d/2026.parquet",
+      "raw_hash": "2e3a0514300348f95a0d71a175a0aba96a755decbdd71e98d1a75e3f7a400bde",
+      "canonical_path": "datasets/canonical/000660/1d.parquet",
+      "canonical_hash": "2e3a0514300348f95a0d71a175a0aba96a755decbdd71e98d1a75e3f7a400bde",
+      "failure": null
+    },
+    {
+      "status": "success",
+      "stock_code": "005930",
+      "query_range": {
+        "from": "2025-06-16T00:00:00.000Z",
+        "to": "2026-06-16T00:00:00.000Z"
+      },
+      "fetched_rows": 245,
+      "completed_bars": 245,
+      "raw_path": "datasets/raw/KIS_OPEN_API/005930/1d/2026.parquet",
+      "raw_hash": "a9ded08e332bab368c25f08fd8e031546d68a272e1d3de1c2197e2863e2346d0",
+      "canonical_path": "datasets/canonical/005930/1d.parquet",
+      "canonical_hash": "a9ded08e332bab368c25f08fd8e031546d68a272e1d3de1c2197e2863e2346d0",
+      "failure": null
+    },
+    {
+      "status": "success",
+      "stock_code": "009150",
+      "query_range": {
+        "from": "2025-06-16T00:00:00.000Z",
+        "to": "2026-06-16T00:00:00.000Z"
+      },
+      "fetched_rows": 245,
+      "completed_bars": 245,
+      "raw_path": "datasets/raw/KIS_OPEN_API/009150/1d/2026.parquet",
+      "raw_hash": "37d53e25fd2650c0c202eb6506a37fae141f8327069da965d6ef477b3bc0bfff",
+      "canonical_path": "datasets/canonical/009150/1d.parquet",
+      "canonical_hash": "37d53e25fd2650c0c202eb6506a37fae141f8327069da965d6ef477b3bc0bfff",
+      "failure": null
+    },
+    {
+      "status": "success",
+      "stock_code": "402340",
+      "query_range": {
+        "from": "2025-06-16T00:00:00.000Z",
+        "to": "2026-06-16T00:00:00.000Z"
+      },
+      "fetched_rows": 245,
+      "completed_bars": 245,
+      "raw_path": "datasets/raw/KIS_OPEN_API/402340/1d/2026.parquet",
+      "raw_hash": "4b08382fae9ca954ced753fe6ddf99415ac6192a4d67744cb5b561afede5e4be",
+      "canonical_path": "datasets/canonical/402340/1d.parquet",
+      "canonical_hash": "4b08382fae9ca954ced753fe6ddf99415ac6192a4d67744cb5b561afede5e4be",
+      "failure": null
+    },
+    {
+      "status": "success",
+      "stock_code": "079550",
+      "query_range": {
+        "from": "2025-06-16T00:00:00.000Z",
+        "to": "2026-06-16T00:00:00.000Z"
+      },
+      "fetched_rows": 245,
+      "completed_bars": 245,
+      "raw_path": "datasets/raw/KIS_OPEN_API/079550/1d/2026.parquet",
+      "raw_hash": "4a41ba4908e96a207fd0d23b15b40d4cbc0beb709396608d30b35a4c0d57fd8d",
+      "canonical_path": "datasets/canonical/079550/1d.parquet",
+      "canonical_hash": "4a41ba4908e96a207fd0d23b15b40d4cbc0beb709396608d30b35a4c0d57fd8d",
+      "failure": null
+    },
+    {
+      "status": "success",
+      "stock_code": "005380",
+      "query_range": {
+        "from": "2025-06-16T00:00:00.000Z",
+        "to": "2026-06-16T00:00:00.000Z"
+      },
+      "fetched_rows": 245,
+      "completed_bars": 245,
+      "raw_path": "datasets/raw/KIS_OPEN_API/005380/1d/2026.parquet",
+      "raw_hash": "20a81a25313e31289ed50013c8c579c7f4a06a1876de7265e8d395633211f945",
+      "canonical_path": "datasets/canonical/005380/1d.parquet",
+      "canonical_hash": "20a81a25313e31289ed50013c8c579c7f4a06a1876de7265e8d395633211f945",
+      "failure": null
+    },
+    {
+      "status": "success",
+      "stock_code": "011070",
+      "query_range": {
+        "from": "2025-06-16T00:00:00.000Z",
+        "to": "2026-06-16T00:00:00.000Z"
+      },
+      "fetched_rows": 245,
+      "completed_bars": 245,
+      "raw_path": "datasets/raw/KIS_OPEN_API/011070/1d/2026.parquet",
+      "raw_hash": "b977501b95f1a684b9571ebc882fb0a322e2b4f3459860ef1ff59e5cbc09961d",
+      "canonical_path": "datasets/canonical/011070/1d.parquet",
+      "canonical_hash": "b977501b95f1a684b9571ebc882fb0a322e2b4f3459860ef1ff59e5cbc09961d",
+      "failure": null
+    },
+    {
+      "status": "success",
+      "stock_code": "035420",
+      "query_range": {
+        "from": "2025-06-16T00:00:00.000Z",
+        "to": "2026-06-16T00:00:00.000Z"
+      },
+      "fetched_rows": 245,
+      "completed_bars": 245,
+      "raw_path": "datasets/raw/KIS_OPEN_API/035420/1d/2026.parquet",
+      "raw_hash": "1a736d6c89e2bb19927e3280ea7dbafd9a12ec018ad180a44a0312be416b629b",
+      "canonical_path": "datasets/canonical/035420/1d.parquet",
+      "canonical_hash": "1a736d6c89e2bb19927e3280ea7dbafd9a12ec018ad180a44a0312be416b629b",
+      "failure": null
+    },
+    {
+      "status": "success",
+      "stock_code": "012450",
+      "query_range": {
+        "from": "2025-06-16T00:00:00.000Z",
+        "to": "2026-06-16T00:00:00.000Z"
+      },
+      "fetched_rows": 245,
+      "completed_bars": 245,
+      "raw_path": "datasets/raw/KIS_OPEN_API/012450/1d/2026.parquet",
+      "raw_hash": "a43f77fa8c8ebf28338f353eac3f9aaedb7992d9970eac57a13cf604934044bd",
+      "canonical_path": "datasets/canonical/012450/1d.parquet",
+      "canonical_hash": "a43f77fa8c8ebf28338f353eac3f9aaedb7992d9970eac57a13cf604934044bd",
+      "failure": null
+    },
+    {
+      "status": "success",
+      "stock_code": "066570",
+      "query_range": {
+        "from": "2025-06-16T00:00:00.000Z",
+        "to": "2026-06-16T00:00:00.000Z"
+      },
+      "fetched_rows": 245,
+      "completed_bars": 245,
+      "raw_path": "datasets/raw/KIS_OPEN_API/066570/1d/2026.parquet",
+      "raw_hash": "5abddbc83cd4bd7ce186a9e8f03dace53fc68cf6c0ffc4418ee5ec701292d680",
+      "canonical_path": "datasets/canonical/066570/1d.parquet",
+      "canonical_hash": "5abddbc83cd4bd7ce186a9e8f03dace53fc68cf6c0ffc4418ee5ec701292d680",
+      "failure": null
+    }
+  ],
+  "failure": null
+}

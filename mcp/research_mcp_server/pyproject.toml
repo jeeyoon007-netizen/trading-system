@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stockpulse-research-mcp-server"
+version = "0.1.0"
+description = "Read-only MCP orchestration server for the StockPulse Research Layer"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.27.2,<2.0.0",
+    "numpy>=1.26.0",
+    "polars>=1.0.0",
+    "pyarrow>=15.0.0",
+    "pydantic>=2.0.0",
+    "optuna>=4.0.0,<5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+stockpulse-research-mcp = "research_mcp_server.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/research_mcp_server"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
+pythonpath = ["src"]
+testpaths = ["tests"]
+norecursedirs = [".venv", "__pycache__", ".pytest_cache"]

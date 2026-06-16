@@ -1,0 +1,21 @@
+{
+  "extends": "historical_real.json",
+  "execution_profile": "historical_real",
+  "timeframe": "1d",
+  "data_dir": "data/kis_daily",
+  "data_source": {
+    "source": "KIS_DAILY_ITEMCHARTPRICE",
+    "adjustment": "tracked",
+    "manifest_path": "data/kis_daily/_manifest.json"
+  },
+  "backtest": {
+    "annualization_periods": 252,
+    "max_holding_bars": 20
+  },
+  "wfo": {
+    "in_sample_months": 6,
+    "out_of_sample_months": 1,
+    "min_trades_per_window": 10,
+    "min_oos_windows": 3
+  }
+}

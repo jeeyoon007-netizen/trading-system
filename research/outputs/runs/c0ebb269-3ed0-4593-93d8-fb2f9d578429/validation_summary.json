@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "execution_profile": "historical_real",
+  "validation_status": "not_run",
+  "research_gate_passed": false,
+  "next_stage_allowed": false,
+  "gate_reasons": [
+    "period_insufficient",
+    "simulated_market_analysis"
+  ],
+  "data": {
+    "source": "KIS_OPEN_API",
+    "adjustment": "none",
+    "date_range": {
+      "start": "2026-06-11T09:00:00",
+      "end": "2026-06-11T10:30:00"
+    },
+    "sha256": "c336b478ff9abc6892d91485037ba47f3d34f2728a5099e89e1451cc83b25680",
+    "symbols": [
+      "000660",
+      "005930",
+      "006400",
+      "028260",
+      "035420",
+      "035720",
+      "051910",
+      "055550",
+      "068270",
+      "105560"
+    ]
+  },
+  "sample": {
+    "possible_oos_windows": 0,
+    "required_oos_windows": 2,
+    "wfo_windows": 0,
+    "valid_oos_windows": 0,
+    "oos_trades": 0,
+    "min_trades_per_window": 5
+  },
+  "performance": {
+    "trades": 0,
+    "sharpe": null,
+    "mdd": null,
+    "profit_factor": null
+  },
+  "robustness": null
+}

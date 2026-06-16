@@ -1,0 +1,114 @@
+# 환경 변수 및 로컬 설정
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.local
+*.local.json
+config.local.*
+
+# API 키, 토큰 및 자격증명
+.state/
+.secrets/
+secrets/
+.credentials/
+credentials/
+token.json
+tokens.json
+credentials.json
+service-account.json
+service-account-*.json
+*-service-account.json
+apikeys.json
+api-keys.json
+.npmrc
+.pypirc
+.netrc
+_netrc
+
+# 개인키 및 인증서
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.der
+*.csr
+id_rsa
+id_rsa.pub
+id_dsa
+id_dsa.pub
+id_ecdsa
+id_ecdsa.pub
+id_ed25519
+id_ed25519.pub
+oracle cloude ssh key/
+
+# 클라우드 및 배포 도구의 로컬 자격증명
+.aws/
+.azure/
+.config/gcloud/
+.kube/
+kubeconfig
+kubeconfig.*
+.supabase/
+supabase/.temp/
+.vercel/
+.netlify/
+
+# Terraform 상태와 비공개 변수
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# 로컬 데이터베이스, 백업 및 덤프
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+*.bak
+
+# 로그와 임시 파일
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.cache
+
+# 언어별 빌드 및 실행 산출물
+node_modules/
+dist/
+build/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# 운영체제 및 편집기
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.gitignore-check/
+
+
+# 임시로 KIS 예제 저장
+research/open-trading-api-temp/
+
+# Vecel 대시보드와 연결
+dashboard/
+
+# 오라클 클라우드 
+oracle cloude ssh key/

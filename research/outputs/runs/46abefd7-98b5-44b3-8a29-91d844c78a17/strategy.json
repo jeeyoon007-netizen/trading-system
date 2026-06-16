@@ -1,0 +1,81 @@
+{
+  "schema_version": "3.0.0",
+  "code_version": "0.5.0",
+  "market_data_mode": "simulation",
+  "run_id": "46abefd7-98b5-44b3-8a29-91d844c78a17",
+  "data_hash": "db8edeb23f1d341dd53447e5fa25f9ca57001ae1188014de4e3e93d08484dbe4",
+  "config_hash": "6a676101c3fcef3f69a896a7c3dcf0136ed38533e4e03b7d6a305fb7367b6571",
+  "config_hash_scheme": "resolved_config_v1",
+  "generated_at": "2026-06-11T18:49:45.989920+09:00",
+  "target_stocks": [
+    "005930",
+    "000660",
+    "035720",
+    "035420",
+    "051910",
+    "006400",
+    "068270",
+    "028260",
+    "105560",
+    "055550"
+  ],
+  "entry_rules": {
+    "wyckoff_min_confidence": 0.4,
+    "mfi_oversold_threshold": 25.0,
+    "mfi_overbought_threshold": 75.0,
+    "adx_trend_threshold": 25.0,
+    "adx_sideways_threshold": 20.0,
+    "volume_spike_ratio": 2.0
+  },
+  "exit_rules": {
+    "stop_loss_atr_multiplier": 2.0,
+    "take_profit_atr_multiplier": 3.0,
+    "order_timeout_bars": 1,
+    "max_holding_bars": 12,
+    "mfi_exit_enabled": true,
+    "ma_cross_exit_enabled": true
+  },
+  "veto_rules": {
+    "market_macro_risk_score_limit": 70.0,
+    "credit_deposit_ratio_limit": 0.5,
+    "program_trading_confidence_boost": 0.1
+  },
+  "position_sizing": {
+    "max_position_size_ratio": 0.1,
+    "sector_mismatch_ratio": 0.5,
+    "slippage_bps": 10.0,
+    "commission_rate": 0.00015,
+    "sell_tax_rate": 0.0018,
+    "allow_fractional_shares": false,
+    "allow_short_selling": false
+  },
+  "wfo_summary": {
+    "avg_sharpe": -12.81114321607641,
+    "std_sharpe": 1.514540133808232,
+    "avg_win_rate": 0.23316912972085385,
+    "max_mdd": 0.009259777111408003,
+    "avg_profit_factor": 0.1709386720066413,
+    "total_oos_trades": 101,
+    "is_overfit_warning": true,
+    "n_windows": 4,
+    "valid_windows": 2,
+    "research_gate_passed": false
+  },
+  "failure_analysis_summary": {
+    "total_trades": 236,
+    "failed_trades": 183,
+    "top_failure_types": {
+      "false_breakout_failure": 0.48633879781420764,
+      "pattern_failure": 0.4644808743169399,
+      "timing_failure": 0.04918032786885246
+    },
+    "suggested_config_delta": {
+      "wyckoff_min_confidence": 0.45,
+      "pivot_min_touches": 1.0
+    },
+    "improvement_notes": [
+      "PATTERN_FAILURE 비율 46% ≥ 40%: wyckoff.min_confidence 를 0.40 → 0.45 로 상향 권고.",
+      "FALSE_BREAKOUT_FAILURE 비율 49% ≥ 40%: 피봇 최소 터치 횟수(pivot min_touches)를 +1 증가 권고."
+    ]
+  }
+}

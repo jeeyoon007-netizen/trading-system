@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run-1",
+  "strategy_path": "outputs/runs/run-1/strategy.json",
+  "manifest_path": "outputs/runs/run-1/manifest.json",
+  "sha256": "6b8ad910f2e0692d8130759c0fb7cb357e035eb826d9ba5f69cc51d1e97aecf3",
+  "score": 2.029072682968539,
+  "paper_deployment_id": null
+}
