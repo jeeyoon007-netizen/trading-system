@@ -1,0 +1,42 @@
+{
+  "storage": {
+    "backend": "r2"
+  },
+  "environment": "demo",
+  "marketCode": "J",
+  "targetStocks": [],
+  "universe": {
+    "enabled": true,
+    "initialSize": 30,
+    "expandedSize": 50,
+    "stableDaysBeforeExpansion": 10,
+    "markets": ["KOSPI", "KOSDAQ"]
+  },
+  "timeframeMinutes": 15,
+  "paths": {
+    "rawDir": "../data/harvest/raw",
+    "canonicalDir": "../research/data/kis",
+    "manifestDir": "../data/harvest/manifests",
+    "quarantineDir": "../data/harvest/quarantine"
+  },
+  "stateDir": ".state",
+  "pollIntervalMs": 70000,
+  "requestIntervalMs": 400,
+  "requestTimeoutMs": 10000,
+  "maxPagesPerStock": 16,
+  "retry": {
+    "maxAttempts": 5,
+    "baseDelayMs": 400,
+    "maxDelayMs": 10000
+  },
+  "session": {
+    "open": "090000",
+    "close": "153000",
+    "collectionStart": "085500",
+    "collectionEnd": "160000"
+  },
+  "api": {
+    "realBaseUrl": "https://openapi.koreainvestment.com:9443",
+    "demoBaseUrl": "https://openapivts.koreainvestment.com:29443"
+  }
+}

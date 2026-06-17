@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "source": "KIS_OPEN_API",
+  "environment": "real",
+  "market_code": "J",
+  "timeframe": "15m",
+  "timezone": "Asia/Seoul",
+  "timestamp_semantics": "timezone-naive market wall clock",
+  "updated_at": "2026-06-11T01:59:11.027Z",
+  "stocks": {
+    "105560": {
+      "path": "105560/15m.parquet",
+      "stored_bars": 7,
+      "latest_timestamp": "2026-06-11T10:30:00.000Z"
+    },
+    "005930": {
+      "path": "005930/15m.parquet",
+      "stored_bars": 7,
+      "latest_timestamp": "2026-06-11T10:30:00.000Z"
+    },
+    "000660": {
+      "path": "000660/15m.parquet",
+      "stored_bars": 7,
+      "latest_timestamp": "2026-06-11T10:30:00.000Z"
+    },
+    "035720": {
+      "path": "035720/15m.parquet",
+      "stored_bars": 7,
+      "latest_timestamp": "2026-06-11T10:30:00.000Z"
+    },
+    "035420": {
+      "path": "035420/15m.parquet",
+      "stored_bars": 7,
+      "latest_timestamp": "2026-06-11T10:30:00.000Z"
+    },
+    "051910": {
+      "path": "051910/15m.parquet",
+      "stored_bars": 7,
+      "latest_timestamp": "2026-06-11T10:30:00.000Z"
+    },
+    "006400": {
+      "path": "006400/15m.parquet",
+      "stored_bars": 7,
+      "latest_timestamp": "2026-06-11T10:30:00.000Z"
+    },
+    "068270": {
+      "path": "068270/15m.parquet",
+      "stored_bars": 7,
+      "latest_timestamp": "2026-06-11T10:30:00.000Z"
+    },
+    "028260": {
+      "path": "028260/15m.parquet",
+      "stored_bars": 7,
+      "latest_timestamp": "2026-06-11T10:30:00.000Z"
+    },
+    "055550": {
+      "path": "055550/15m.parquet",
+      "stored_bars": 7,
+      "latest_timestamp": "2026-06-11T10:30:00.000Z"
+    }
+  }
+}

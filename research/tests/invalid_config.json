@@ -1,0 +1,11 @@
+{
+  "target_stocks": [],
+  "wfo": {
+    "parameter_grid": [
+      {
+        "stop_loss_atr_multiplier": 2.0,
+        "take_profit_atr_multiplier": 3.0
+      }
+    ]
+  }
+}

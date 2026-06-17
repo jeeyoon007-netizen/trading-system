@@ -1,0 +1,8 @@
+{
+  "run_id": "e9de258a-80fd-413e-b9cf-c8e2214ea13b",
+  "run_path": "runs/e9de258a-80fd-413e-b9cf-c8e2214ea13b",
+  "manifest": "runs/e9de258a-80fd-413e-b9cf-c8e2214ea13b/manifest.json",
+  "research_gate_passed": false,
+  "execution_profile": "simulation",
+  "validation_status": "failed"
+}

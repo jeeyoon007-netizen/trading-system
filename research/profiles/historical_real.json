@@ -1,0 +1,10 @@
+{
+  "extends": "../config.json",
+  "execution_profile": "historical_real",
+  "data_dir": "data/kis",
+  "data_source": {
+    "source": "KIS_OPEN_API",
+    "adjustment": "none",
+    "manifest_path": "data/kis/_manifest.json"
+  }
+}

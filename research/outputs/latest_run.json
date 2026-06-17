@@ -1,0 +1,11 @@
+{
+  "run_id": "e8348e8c-24e9-42d5-95b1-469913803db1",
+  "status": "failed",
+  "success": false,
+  "started_at": "2026-06-16T23:27:59.245442+09:00",
+  "finished_at": "2026-06-16T23:27:59.289518+09:00",
+  "config_hash": "333279440cd17acbd2158d30064d2c92a30f41af11ba0347954044f3cec42063",
+  "config_hash_scheme": "resolved_config_v1",
+  "data_hash": "unavailable",
+  "error": "[Errno 2] No such file or directory: 'C:\\\\trading_system\\\\research\\\\data\\\\kis_daily\\\\005930\\\\1d.parquet'"
+}

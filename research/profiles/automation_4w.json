@@ -1,0 +1,10 @@
+{
+  "extends": "historical_real.json",
+  "execution_profile": "historical_real",
+  "wfo": {
+    "in_sample_days": 10,
+    "out_of_sample_days": 5,
+    "min_trades_per_window": 5,
+    "min_oos_windows": 2
+  }
+}

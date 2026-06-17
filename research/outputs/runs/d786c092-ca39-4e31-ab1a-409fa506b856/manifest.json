@@ -1,0 +1,134 @@
+{
+  "run_id": "d786c092-ca39-4e31-ab1a-409fa506b856",
+  "status": "not_run",
+  "success": false,
+  "started_at": "2026-06-11T16:30:38.735641+09:00",
+  "finished_at": "2026-06-11T16:30:38.808500+09:00",
+  "execution_profile": "historical_real",
+  "config_hash": "6acab5103c53804ca9153a033b6f533bc20ce7f805ecf32bfc11a4943291b9e7",
+  "data_hash": "6b0fc6d5e4d8ee697f4f134a7d0f0ad7fbc0d9cbaf6a272583f44fc952deb139",
+  "data_lineage": {
+    "source": "KIS_OPEN_API",
+    "adjustment": "none",
+    "date_range": {
+      "start": "2026-06-11T09:00:00",
+      "end": "2026-06-11T10:30:00"
+    },
+    "sha256": "6b0fc6d5e4d8ee697f4f134a7d0f0ad7fbc0d9cbaf6a272583f44fc952deb139",
+    "files": [
+      {
+        "stock_code": "005930",
+        "path": "data/kis/005930/15m.parquet",
+        "size": 2309,
+        "sha256": "343d63ee70d9f159cf595018b6d1e507456c704086d54dfb015999745e9f99c3"
+      },
+      {
+        "stock_code": "000660",
+        "path": "data/kis/000660/15m.parquet",
+        "size": 2326,
+        "sha256": "a05fa13c04e77deb669f3afc1c931ce32ddb84912472472d56bc60301981c8a5"
+      },
+      {
+        "stock_code": "035720",
+        "path": "data/kis/035720/15m.parquet",
+        "size": 2260,
+        "sha256": "a89f52d416c0b2a654ae16954fb8f4524fda2d4d16226fdf5428fd23103e3687"
+      },
+      {
+        "stock_code": "035420",
+        "path": "data/kis/035420/15m.parquet",
+        "size": 2299,
+        "sha256": "724bb7122e099ded985751e7c7d5cd8e1482718845ec789acb9c0bff8cd09127"
+      },
+      {
+        "stock_code": "051910",
+        "path": "data/kis/051910/15m.parquet",
+        "size": 2284,
+        "sha256": "f431b921a9b3a21c11f20df875639cd66058e3998920df9f0fddfc929b1c2182"
+      },
+      {
+        "stock_code": "006400",
+        "path": "data/kis/006400/15m.parquet",
+        "size": 2299,
+        "sha256": "5c1686020ac477bace7c76b77484819f27e22fbd69309d4ce60685db3981e2be"
+      },
+      {
+        "stock_code": "068270",
+        "path": "data/kis/068270/15m.parquet",
+        "size": 2283,
+        "sha256": "a4c35073accc846fe89a89a251853f58e700d58356f78b38420dc2468c9066f8"
+      },
+      {
+        "stock_code": "028260",
+        "path": "data/kis/028260/15m.parquet",
+        "size": 2293,
+        "sha256": "1b199987f5805d2dbde57bd9a1f0d1e084de544a4d1a79a969a4dd07ee9843e8"
+      },
+      {
+        "stock_code": "105560",
+        "path": "data/kis/105560/15m.parquet",
+        "size": 2277,
+        "sha256": "862f5c91bdba61b67918283f63af6d01625994f96be21345ddccb0433343dc14"
+      },
+      {
+        "stock_code": "055550",
+        "path": "data/kis/055550/15m.parquet",
+        "size": 2262,
+        "sha256": "71b1e8b909868700b788b12d83d558e54a9e016542b15165235a48f9cd4752a8"
+      }
+    ],
+    "upstream_manifest": {
+      "path": "data/kis/_manifest.json",
+      "sha256": "e762917b0329f8f036e1922489e30bf90d371dd36d053ed49f507956089c6146",
+      "schema_version": "1.0.0"
+    }
+  },
+  "validation": {
+    "schema_version": "1.0.0",
+    "execution_profile": "historical_real",
+    "validation_status": "not_run",
+    "research_gate_passed": false,
+    "next_stage_allowed": false,
+    "gate_reasons": [
+      "period_insufficient",
+      "simulated_market_analysis"
+    ],
+    "data": {
+      "source": "KIS_OPEN_API",
+      "adjustment": "none",
+      "date_range": {
+        "start": "2026-06-11T09:00:00",
+        "end": "2026-06-11T10:30:00"
+      },
+      "sha256": "6b0fc6d5e4d8ee697f4f134a7d0f0ad7fbc0d9cbaf6a272583f44fc952deb139",
+      "symbols": [
+        "005930",
+        "000660",
+        "035720",
+        "035420",
+        "051910",
+        "006400",
+        "068270",
+        "028260",
+        "105560",
+        "055550"
+      ]
+    },
+    "sample": {
+      "possible_oos_windows": 0,
+      "required_oos_windows": 3,
+      "wfo_windows": 0,
+      "valid_oos_windows": 0,
+      "oos_trades": 0,
+      "min_trades_per_window": 10
+    },
+    "performance": {
+      "trades": 0,
+      "sharpe": null,
+      "mdd": null,
+      "profit_factor": null
+    },
+    "robustness": null
+  },
+  "error": "실제 데이터 표본이 부족하여 검증을 실행하지 않았습니다"
+}

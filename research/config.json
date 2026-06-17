@@ -1,0 +1,167 @@
+{
+  "storage": {
+    "backend": "local"
+  },
+  "target_stocks": [
+    "005930", "000660", "035720", "035420", "051910",
+    "006400", "068270", "028260", "105560", "055550"
+  ],
+  "timeframe": "15m",
+  "data_dir": "data/raw",
+  "output_dir": "outputs",
+
+  "indicators": {
+    "mfi_period": 14,
+    "mfi_oversold": 25.0,
+    "mfi_overbought": 75.0,
+    "atr_period": 14,
+    "adx_period": 14,
+    "adx_trend_threshold": 25.0,
+    "adx_sideways_threshold": 20.0,
+    "ma_short_period": 5,
+    "ma_long_period": 20
+  },
+
+  "wyckoff": {
+    "consolidation_lookback": 20,
+    "consolidation_atr_ratio": 0.5,
+    "volume_spike_ratio": 2.0,
+    "close_position_threshold": 0.3,
+    "trend_consecutive_count": 3,
+    "volume_trend_ratio": 1.3,
+    "min_confidence": 0.4
+  },
+
+  "candle_patterns": {
+    "volume_filter_lookback": 20
+  },
+
+  "market_analysis": {
+    "data_mode": "simulation",
+    "analysis_interval_bars": 26,
+    "institutional_lookback_days": 5,
+    "program_trading_threshold": 0.30,
+    "confidence_boost_on_program": 0.1,
+    "credit_deposit_ratio_limit": 0.5,
+    "sector_volume_surge_ratio": 1.5,
+    "sector_mismatch_position_ratio": 0.5,
+    "risk_score_weights": {
+      "kospi_decline": 20,
+      "kosdaq_decline": 15,
+      "credit_overheat": 20,
+      "foreign_selling": 15,
+      "low_volume": 10,
+      "put_call_ratio": 20
+    },
+    "market_macro_risk_score_limit": 70,
+    "kospi_proxy_codes": ["005930", "000660", "051910", "006400", "055550"],
+    "kospi_decline_threshold": -0.015,
+    "kosdaq_decline_threshold": -0.02,
+    "low_volume_ratio": 0.6,
+    "simulated_put_call_ratio_limit": 1.3,
+    "sector_map": {
+      "005930": "반도체",
+      "000660": "반도체",
+      "035720": "인터넷",
+      "035420": "인터넷",
+      "051910": "화학",
+      "006400": "자동차",
+      "068270": "바이오",
+      "028260": "자동차",
+      "105560": "금융",
+      "055550": "금융"
+    }
+  },
+
+  "backtest": {
+    "slippage_bps": 10,
+    "commission_rate": 0.00015,
+    "sell_tax_rate": 0.0018,
+    "initial_capital": 100000000,
+    "max_position_size_ratio": 0.1,
+    "stop_loss_atr_multiplier": 2.0,
+    "take_profit_atr_multiplier": 3.0,
+    "order_timeout_bars": 1,
+    "max_holding_bars": 12,
+    "allow_fractional_shares": false,
+    "allow_short_selling": false,
+    "annualization_periods": 6552
+  },
+
+  "wfo": {
+    "in_sample_months": 6,
+    "out_of_sample_months": 1,
+    "min_trades_per_window": 10,
+    "min_oos_windows": 3,
+    "purge_bars": 2,
+    "embargo_bars": 2,
+    "parameter_grid": [
+      {
+        "stop_loss_atr_multiplier": 1.5,
+        "take_profit_atr_multiplier": 2.0
+      },
+      {
+        "stop_loss_atr_multiplier": 2.0,
+        "take_profit_atr_multiplier": 3.0
+      },
+      {
+        "stop_loss_atr_multiplier": 2.5,
+        "take_profit_atr_multiplier": 4.0
+      }
+    ]
+  },
+
+  "failure_analysis": {
+    "dominant_type_threshold": 0.40,
+    "consecutive_loss_threshold": 3,
+    "timing_mae_atr_threshold": 1.0,
+    "risk_score_context_threshold": 50.0,
+    "volatility_spike_atr_ratio": 2.0
+  },
+
+  "optimization": {
+    "search_space": {
+      "indicators.mfi_period": {
+        "type": "int",
+        "low": 10,
+        "high": 20,
+        "step": 2
+      },
+      "backtest.stop_loss_atr_multiplier": {
+        "type": "float",
+        "low": 1.25,
+        "high": 3.0,
+        "step": 0.25
+      },
+      "wyckoff.trend_consecutive_count": {
+        "type": "categorical",
+        "choices": [2, 3, 4]
+      },
+      "backtest.allow_short_selling": {
+        "type": "boolean"
+      }
+    }
+  },
+
+  "sample_data": {
+    "months": 10,
+    "seed": 42,
+    "bars_per_day": 26,
+    "trading_days_per_month": 22,
+    "base_prices": {
+      "005930": 72000,
+      "000660": 135000,
+      "035720": 45000,
+      "035420": 320000,
+      "051910": 580000,
+      "006400": 55000,
+      "068270": 370000,
+      "028260": 18000,
+      "105560": 62000,
+      "055550": 42000
+    },
+    "default_base_price": 50000,
+    "min_base_volume": 500000,
+    "base_volume_range": 2000000
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "business_date": "2026-06-16",
+  "rows": 0,
+  "input_coverage_rate": 0.0,
+  "missing_input_symbols": [
+    "000660",
+    "005930",
+    "006400",
+    "028260",
+    "035420",
+    "035720",
+    "051910",
+    "055550",
+    "068270",
+    "105560"
+  ],
+  "code_mismatch_rate": 0.0,
+  "max_supply_error_rate": 0.0,
+  "missing_krx_symbols": [],
+  "missing_kis_symbols": [],
+  "missing_supply_symbols": [],
+  "qa_pass": false,
+  "warning": "data_mismatch"
+}

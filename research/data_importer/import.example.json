@@ -1,0 +1,27 @@
+{
+  "input_path": "../incoming/vendor_ohlcv.csv",
+  "output_dir": "../data/imported",
+  "input_format": "auto",
+  "mapping": {
+    "timestamp": "datetime",
+    "open": "open_price",
+    "high": "high_price",
+    "low": "low_price",
+    "close": "close_price",
+    "volume": "trade_volume"
+  },
+  "symbol": "005930",
+  "market": "KRX",
+  "timeframe": "15m",
+  "timezone": "Asia/Seoul",
+  "source": "VENDOR_FILE_EXPORT",
+  "adjustment": "none",
+  "timestamp": {
+    "format": "%Y-%m-%d %H:%M:%S",
+    "unit": null,
+    "ordering": "sort"
+  },
+  "csv": {
+    "separator": ","
+  }
+}

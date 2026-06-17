@@ -1,0 +1,26 @@
+{
+  "valid": [
+    {
+      "kind": "raw",
+      "args": ["KIS_OPEN_API", "005930", "1m", "2026-06-11"],
+      "key": "datasets/raw/KIS_OPEN_API/005930/1m/2026-06-11.parquet"
+    },
+    {
+      "kind": "canonical",
+      "args": ["005930", "15m"],
+      "key": "datasets/canonical/005930/15m.parquet"
+    },
+    {
+      "kind": "artifact",
+      "args": ["run-001", "strategy.json"],
+      "key": "artifacts/research/runs/run-001/strategy.json"
+    }
+  ],
+  "invalid": [
+    "../datasets/canonical/005930/15m.parquet",
+    "datasets/canonical/../15m.parquet",
+    "/datasets/canonical/005930/15m.parquet",
+    "datasets\\canonical\\005930\\15m.parquet",
+    "datasets//canonical/005930/15m.parquet"
+  ]
+}

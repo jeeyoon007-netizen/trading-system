@@ -1,0 +1,59 @@
+{
+  "version": "0.1.0",
+  "generated_at": "2026-06-10T22:17:17.709218",
+  "target_stocks": [
+    "005930",
+    "000660",
+    "035720",
+    "035420",
+    "051910",
+    "006400",
+    "068270",
+    "028260",
+    "105560",
+    "055550"
+  ],
+  "entry_rules": {
+    "wyckoff_min_confidence": 0.4,
+    "mfi_oversold_threshold": 25.0,
+    "mfi_overbought_threshold": 75.0,
+    "adx_trend_threshold": 25.0,
+    "adx_sideways_threshold": 20.0,
+    "volume_spike_ratio": 2.0
+  },
+  "exit_rules": {
+    "stop_loss_atr_multiplier": 2.0,
+    "take_profit_atr_multiplier": 3.0,
+    "unfilled_timeout_bars": 12,
+    "mfi_exit_enabled": true,
+    "ma_cross_exit_enabled": true
+  },
+  "veto_rules": {
+    "market_macro_risk_score_limit": 70.0,
+    "credit_deposit_ratio_limit": 0.5,
+    "program_trading_confidence_boost": 0.1
+  },
+  "position_sizing": {
+    "max_position_size_ratio": 0.1,
+    "sector_mismatch_ratio": 0.5,
+    "slippage_bps": 10.0,
+    "commission_rate": 0.00015
+  },
+  "wfo_summary": {
+    "avg_sharpe": 0.0,
+    "std_sharpe": 0.0,
+    "avg_win_rate": 0.0,
+    "max_mdd": 0.0,
+    "avg_profit_factor": 0.0,
+    "total_oos_trades": 0,
+    "is_overfit_warning": true,
+    "n_windows": 1
+  },
+  "failure_analysis_summary": {
+    "total_trades": 0,
+    "failed_trades": 0,
+    "top_failure_types": {},
+    "suggested_config_delta": {},
+    "improvement_notes": []
+  }
+}

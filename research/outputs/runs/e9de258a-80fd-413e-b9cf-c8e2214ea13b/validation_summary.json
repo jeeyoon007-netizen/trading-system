@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0.0",
+  "execution_profile": "simulation",
+  "validation_status": "failed",
+  "research_gate_passed": false,
+  "next_stage_allowed": false,
+  "gate_reasons": [
+    "simulation_profile",
+    "synthetic_source",
+    "oos_windows_insufficient",
+    "trades_per_window_insufficient",
+    "wfo_gate_failed",
+    "validation_failed"
+  ],
+  "data": {
+    "source": "SYNTHETIC_GENERATOR",
+    "adjustment": "none",
+    "date_range": {
+      "start": "2025-01-02T09:00:00",
+      "end": "2025-11-05T15:15:00"
+    },
+    "sha256": "db8edeb23f1d341dd53447e5fa25f9ca57001ae1188014de4e3e93d08484dbe4",
+    "symbols": [
+      "005930",
+      "000660",
+      "035720",
+      "035420",
+      "051910",
+      "006400",
+      "068270",
+      "028260",
+      "105560",
+      "055550"
+    ]
+  },
+  "sample": {
+    "possible_oos_windows": 4,
+    "required_oos_windows": 3,
+    "wfo_windows": 4,
+    "valid_oos_windows": 2,
+    "oos_trades": 101,
+    "min_trades_per_window": 10
+  },
+  "performance": {
+    "trades": 236,
+    "sharpe": -8.934109369590649,
+    "mdd": 0.04258586735841572,
+    "profit_factor": 0.1709386720066413
+  },
+  "robustness": {
+    "pass": false,
+    "score": 35.529317,
+    "minimum_score": 70.0,
+    "score_components": {
+      "return_stability": 0.0,
+      "drawdown_stability": 98.568671,
+      "slippage_tolerance": 0.0,
+      "delay_tolerance": 79.077914,
+      "risk_consistency": 0.0
+    },
+    "monte_carlo": {
+      "simulations": 200,
+      "trade_count": 236,
+      "preserved_win_rate": 0.2245762711864407,
+      "baseline": {
+        "total_return": -0.04258586735841498,
+        "max_drawdown": 0.04258586735841498,
+        "sharpe": -10.58848442284587,
+        "final_equity": 95741413.2641585
+      },
+      "return_distribution": {
+        "mean": -0.042585867358415304,
+        "std": 2.83180842469807e-16,
+        "p5": -0.04258586735841572,
+        "p25": -0.04258586735841542,
+        "p50": -0.042585867358415276,
+        "p75": -0.04258586735841512,
+        "p95": -0.04258586735841483
+      },
+      "drawdown_distribution": {
+        "mean": 0.04276424427285007,
+        "std": 0.0002552215471441404,
+        "p5": 0.04258586735841498,
+        "p25": 0.04258586735841542,
+        "p50": 0.04261578649472726,
+        "p75": 0.04289220595751058,
+        "p95": 0.04320426270468193
+      },
+      "sharpe_distribution": {
+        "mean": -10.603028920801405,
+        "std": 0.015826843186960916,
+        "p5": -10.629945266412102,
+        "p25": -10.61295070336292,
+        "p50": -10.603281461765153,
+        "p75": -10.592066290892994,
+        "p95": -10.576391086217924
+      },
+      "probability_of_loss": 1.0
+    },
+    "baseline": {
+      "trades": 236,
+      "win_rate": 0.2245762711864407,
+      "total_return": -0.04258586735841572,
+      "max_drawdown": 0.04258586735841572,
+      "sharpe": -8.934109369590649,
+      "final_capital": 95741413.26415843
+    },
+    "slippage_stress": [
+      {
+        "slippage_rate": 0.0005,
+        "metrics": {
+          "trades": 236,
+          "win_rate": 0.2584745762711864,
+          "total_return": -0.03167744560626611,
+          "max_drawdown": 0.03167744560626611,
+          "sharpe": -6.889487253752649,
+          "final_capital": 96832255.43937339
+        },
+        "degradation": {
+          "return_delta": -0.010908421752149608,
+          "relative_return_degradation": -0.25615121703031163,
+          "drawdown_delta": -0.010908421752149608,
+          "sharpe_delta": 2.044622115838,
+          "trade_count_delta": 0.0
+        }
+      },
+      {
+        "slippage_rate": 0.001,
+        "metrics": {
+          "trades": 236,
+          "win_rate": 0.2245762711864407,
+          "total_return": -0.04258586735841572,
+          "max_drawdown": 0.04258586735841572,
+          "sharpe": -8.934109369590649,
+          "final_capital": 95741413.26415843
+        },
+        "degradation": {
+          "return_delta": 0.0,
+          "relative_return_degradation": 0.0,
+          "drawdown_delta": 0.0,
+          "sharpe_delta": 0.0,
+          "trade_count_delta": 0.0
+        }
+      },
+      {
+        "slippage_rate": 0.0025,
+        "metrics": {
+          "trades": 238,
+          "win_rate": 0.1134453781512605,
+          "total_return": -0.07257979069617748,
+          "max_drawdown": 0.07257979069617748,
+          "sharpe": -13.534648541013437,
+          "final_capital": 92742020.93038225
+        },
+        "degradation": {
+          "return_delta": 0.02999392333776176,
+          "relative_return_degradation": 0.7043163659277785,
+          "drawdown_delta": 0.02999392333776176,
+          "sharpe_delta": -4.600539171422788,
+          "trade_count_delta": 2.0
+        }
+      },
+      {
+        "slippage_rate": 0.005,
+        "metrics": {
+          "trades": 245,
+          "win_rate": 0.036734693877551024,
+          "total_return": -0.12965272571700112,
+          "max_drawdown": 0.12965272571700112,
+          "sharpe": -18.216868814767075,
+          "final_capital": 87034727.42829989
+        },
+        "degradation": {
+          "return_delta": 0.08706685835858541,
+          "relative_return_degradation": 2.0445012338437074,
+          "drawdown_delta": 0.08706685835858541,
+          "sharpe_delta": -9.282759445176426,
+          "trade_count_delta": 9.0
+        }
+      }
+    ],
+    "commission_stress": [
+      {
+        "commission_rate": 0.00015,
+        "metrics": {
+          "trades": 236,
+          "win_rate": 0.2245762711864407,
+          "total_return": -0.04258586735841572,
+          "max_drawdown": 0.04258586735841572,
+          "sharpe": -8.934109369590649,
+          "final_capital": 95741413.26415843
+        },
+        "degradation": {
+          "return_delta": 0.0,
+          "relative_return_degradation": 0.0,
+          "drawdown_delta": 0.0,
+          "sharpe_delta": 0.0,
+          "trade_count_delta": 0.0
+        }
+      },
+      {
+        "commission_rate": 0.0005,
+        "metrics": {
+          "trades": 236,
+          "win_rate": 0.1906779661016949,
+          "total_return": -0.04977958024466708,
+          "max_drawdown": 0.04977958024466708,
+          "sharpe": -10.094619937478447,
+          "final_capital": 95022041.97553329
+        },
+        "degradation": {
+          "return_delta": 0.007193712886251362,
+          "relative_return_degradation": 0.16892254009309868,
+          "drawdown_delta": 0.007193712886251362,
+          "sharpe_delta": -1.1605105678877976,
+          "trade_count_delta": 0.0
+        }
+      },
+      {
+        "commission_rate": 0.001,
+        "metrics": {
+          "trades": 236,
+          "win_rate": 0.15254237288135594,
+          "total_return": -0.06007881496750638,
+          "max_drawdown": 0.06007881496750638,
+          "sharpe": -11.488193541022424,
+          "final_capital": 93992118.50324936
+        },
+        "degradation": {
+          "return_delta": 0.01749294760909066,
+          "relative_return_degradation": 0.4107688464312503,
+          "drawdown_delta": 0.01749294760909066,
+          "sharpe_delta": -2.554084171431775,
+          "trade_count_delta": 0.0
+        }
+      },
+      {
+        "commission_rate": 0.0025,
+        "metrics": {
+          "trades": 236,
+          "win_rate": 0.07627118644067797,
+          "total_return": -0.08973556598662868,
+          "max_drawdown": 0.08973556598662868,
+          "sharpe": -14.132788793953328,
+          "final_capital": 91026443.40133713
+        },
+        "degradation": {
+          "return_delta": 0.047149698628212965,
+          "relative_return_degradation": 1.107167742560851,
+          "drawdown_delta": 0.047149698628212965,
+          "sharpe_delta": -5.198679424362679,
+          "trade_count_delta": 0.0
+        }
+      },
+      {
+        "commission_rate": 0.005,
+        "metrics": {
+          "trades": 236,
+          "win_rate": 0.03389830508474576,
+          "total_return": -0.1370172704100898,
+          "max_drawdown": 0.1370172704100898,
+          "sharpe": -15.772357394985026,
+          "final_capital": 86298272.95899102
+        },
+        "degradation": {
+          "return_delta": 0.09443140305167408,
+          "relative_return_degradation": 2.2174352410603837,
+          "drawdown_delta": 0.09443140305167408,
+          "sharpe_delta": -6.8382480253943765,
+          "trade_count_delta": 0.0
+        }
+      }
+    ],
+    "entry_delay_stress": [
+      {
+        "entry_delay_bars": 1,
+        "metrics": {
+          "trades": 257,
+          "win_rate": 0.21011673151750973,
+          "total_return": -0.05047326132565215,
+          "max_drawdown": 0.05047326132565215,
+          "sharpe": -10.170053551004072,
+          "final_capital": 94952673.86743478
+        },
+        "degradation": {
+          "return_delta": 0.00788739396723643,
+          "relative_return_degradation": 0.1852115374533458,
+          "drawdown_delta": 0.00788739396723643,
+          "sharpe_delta": -1.2359441814134229,
+          "trade_count_delta": 21.0
+        }
+      },
+      {
+        "entry_delay_bars": 2,
+        "metrics": {
+          "trades": 264,
+          "win_rate": 0.2196969696969697,
+          "total_return": -0.05304691051660389,
+          "max_drawdown": 0.05304691051660389,
+          "sharpe": -10.647846451844838,
+          "final_capital": 94695308.94833961
+        },
+        "degradation": {
+          "return_delta": 0.010461043158188167,
+          "relative_return_degradation": 0.2456458869357954,
+          "drawdown_delta": 0.010461043158188167,
+          "sharpe_delta": -1.7137370822541893,
+          "trade_count_delta": 28.0
+        }
+      }
+    ]
+  }
+}

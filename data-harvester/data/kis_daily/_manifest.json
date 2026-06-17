@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "source": "KIS_OPEN_API",
+  "environment": "demo",
+  "market_code": "J",
+  "timeframe": "1d",
+  "timezone": "Asia/Seoul",
+  "timestamp_semantics": "timezone-naive market wall clock",
+  "updated_at": "2026-06-16T15:28:30.192Z",
+  "stocks": {
+    "189300": {
+      "path": "189300/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "319660": {
+      "path": "319660/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "356860": {
+      "path": "356860/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "464080": {
+      "path": "464080/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "062040": {
+      "path": "062040/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "099320": {
+      "path": "099320/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "005930": {
+      "path": "005930/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "083450": {
+      "path": "083450/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "089030": {
+      "path": "089030/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "098460": {
+      "path": "098460/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "000660": {
+      "path": "000660/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "079550": {
+      "path": "079550/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "009150": {
+      "path": "009150/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "064350": {
+      "path": "064350/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "003550": {
+      "path": "003550/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "009540": {
+      "path": "009540/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "039490": {
+      "path": "039490/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "047050": {
+      "path": "047050/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "028050": {
+      "path": "028050/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "030000": {
+      "path": "030000/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "095610": {
+      "path": "095610/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "089970": {
+      "path": "089970/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "078600": {
+      "path": "078600/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    },
+    "052710": {
+      "path": "052710/1d.parquet",
+      "stored_bars": 245,
+      "latest_timestamp": "2026-06-16T00:00:00.000Z"
+    }
+  }
+}

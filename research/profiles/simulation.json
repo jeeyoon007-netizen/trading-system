@@ -1,0 +1,9 @@
+{
+  "extends": "../config.json",
+  "execution_profile": "simulation",
+  "data_source": {
+    "source": "SYNTHETIC_GENERATOR",
+    "adjustment": "none",
+    "manifest_path": null
+  }
+}
