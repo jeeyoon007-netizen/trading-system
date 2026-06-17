@@ -5,6 +5,7 @@ const ALLOWED_VIEWS = new Set([
   "dashboard_positions",
   "dashboard_engine_status",
   "dashboard_engine_events",
+  "dashboard_strategy_audits",
 ]);
 
 interface SupabaseReadClientOptions {

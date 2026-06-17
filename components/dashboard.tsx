@@ -266,6 +266,58 @@ export function Dashboard({ data }: { data: DashboardData }) {
               </div>
             )}
           </Section>
+
+          <Section
+            title="리서치 & 백테스트"
+            kicker="Research & Backtest"
+            meta={`${data.audits?.length ?? 0}건`}
+          >
+            {(!data.audits || data.audits.length === 0) ? (
+              <EmptyState message="등록된 백테스트 결과가 없습니다." />
+            ) : (
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>시간</th>
+                      <th>전략/버전</th>
+                      <th>파라미터</th>
+                      <th>검증 상태</th>
+                      <th>리포트</th>
+                      <th>히트맵</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.audits.map((audit) => (
+                      <tr key={audit.id}>
+                        <td>{formatSeoulDateTime(audit.created_at)}</td>
+                        <td className="mono">{audit.strategy_id} v{audit.version}</td>
+                        <td className="mono" style={{ fontSize: '0.8rem', maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={JSON.stringify(audit.parameters)}>
+                          {JSON.stringify(audit.parameters)}
+                        </td>
+                        <td>
+                          <StatusBadge
+                            label={audit.validation_status}
+                            tone={audit.validation_status === "approved" ? "ok" : audit.validation_status === "rejected" ? "error" : "warn"}
+                          />
+                        </td>
+                        <td>
+                          {audit.report_url ? (
+                            <a href={`/api/r2?key=${encodeURIComponent(audit.report_url)}`} target="_blank" rel="noopener noreferrer">리포트 보기</a>
+                          ) : "-"}
+                        </td>
+                        <td>
+                          {audit.heatmap_url ? (
+                            <a href={`/api/r2?key=${encodeURIComponent(audit.heatmap_url)}`} target="_blank" rel="noopener noreferrer">히트맵 보기</a>
+                          ) : "-"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </Section>
         </div>
 
         <aside className="stack">

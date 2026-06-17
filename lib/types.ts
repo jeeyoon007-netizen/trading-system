@@ -85,6 +85,19 @@ export interface EngineEventRow {
   created_at: string;
 }
 
+export interface StrategyAuditRow {
+  id: string;
+  strategy_id: string;
+  version: string;
+  run_id: string;
+  created_at: string;
+  parameters: any;
+  performance_metrics: any;
+  validation_status: string;
+  report_url: string | null;
+  heatmap_url: string | null;
+}
+
 export interface ClosedPosition {
   key: string;
   broker: string;
@@ -119,6 +132,7 @@ export interface DashboardData {
   openPositions: OpenPosition[];
   closedPositions: ClosedPosition[];
   events: EngineEventRow[];
+  audits: StrategyAuditRow[];
   realizedPnl: number;
   unrealizedPnl: number | null;
 }

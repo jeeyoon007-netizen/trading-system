@@ -12,6 +12,7 @@ import type {
   FillRow,
   OrderRow,
   PositionRow,
+  StrategyAuditRow,
 } from "./types";
 
 export async function loadDashboardData(): Promise<DashboardData> {
@@ -35,6 +36,7 @@ export async function loadDashboardData(): Promise<DashboardData> {
     fills,
     positions,
     events,
+    audits,
   ] = await Promise.all([
     client.select<DeploymentRow>("dashboard_deployments", {
       environment: filter,
@@ -65,6 +67,10 @@ export async function loadDashboardData(): Promise<DashboardData> {
       order: "created_at.desc",
       limit: "50",
     }),
+    client.select<StrategyAuditRow>("dashboard_strategy_audits", {
+      order: "created_at.desc",
+      limit: "20",
+    }),
   ]);
 
   return buildDashboardData({
@@ -78,6 +84,7 @@ export async function loadDashboardData(): Promise<DashboardData> {
     fills,
     positions,
     events,
+    audits,
   });
 }
 
