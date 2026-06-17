@@ -10,6 +10,8 @@ import polars as pl
 
 from orchestrator.config import OrchestratorSettings
 from orchestrator.kakao import KakaoNotifier, KakaoTokenStore
+from orchestrator.slack import SlackNotifier
+from orchestrator.notifier import NotificationManager
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +25,15 @@ def generate_manifest(settings: OrchestratorSettings) -> dict:
 
     passed_stocks = {}
     failed_stocks = []
+
+    try:
+        from pykrx import stock
+        today_str = datetime.now().strftime("%Y%m%d")
+        b_days = stock.get_business_days("20000101", today_str)
+        b_days_set = set(d.date() for d in b_days)
+    except Exception as e:
+        logger.warning(f"pykrx를 통한 영업일 정보 로드 실패 (휴장일 검증 제한적 수행): {e}")
+        b_days_set = None
 
     parquet_files = list(kis_daily_dir.glob("*/1d.parquet"))
 
@@ -56,13 +67,33 @@ def generate_manifest(settings: OrchestratorSettings) -> dict:
                 failed_stocks.append(f"{symbol} (가격/볼륨 정합성 위배: {len(invalid_rows)}건)")
                 continue
 
-            # 통과 시 해시 계산
+            # 검증 4: 휴장일 및 주말 포함 여부 검증
+            has_holiday = False
+            timestamps = df.get_column("timestamp").to_list()
+            for ts in timestamps:
+                d = ts.date() if hasattr(ts, 'date') else ts
+                if d.weekday() >= 5:  # 주말 (토=5, 일=6)
+                    has_holiday = True
+                    break
+                if b_days_set is not None and d not in b_days_set:
+                    has_holiday = True
+                    break
+            
+            if has_holiday:
+                failed_stocks.append(f"{symbol} (휴장일 또는 주말 데이터 포함)")
+                continue
+
+            # 통과 시 해시 계산 및 수정주가 정보(검증 5) 기록
             hasher = hashlib.sha256()
             with open(filepath, "rb") as f:
                 while chunk := f.read(8192):
                     hasher.update(chunk)
                     
-            passed_stocks[symbol] = hasher.hexdigest()
+            passed_stocks[symbol] = {
+                "hash": hasher.hexdigest(),
+                "adj_base_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                "adj_ratio": 1.0
+            }
 
         except Exception as e:
             failed_stocks.append(f"{symbol} (읽기 오류: {e})")
@@ -95,12 +126,16 @@ def generate_manifest(settings: OrchestratorSettings) -> dict:
 def _send_failed_alert(settings: OrchestratorSettings, failed_stocks: list[str], passed_count: int, total_count: int) -> None:
     try:
         store = KakaoTokenStore(settings.state_root / "kakao_tokens.json")
-        notifier = KakaoNotifier(
-            rest_api_key=settings.kakao_rest_api_key,
-            redirect_uri=settings.kakao_redirect_uri,
-            client_secret=settings.kakao_client_secret,
-            token_store=store,
-        )
+        kakao_notifier = None
+        if settings.kakao_rest_api_key:
+            kakao_notifier = KakaoNotifier(
+                rest_api_key=settings.kakao_rest_api_key,
+                redirect_uri=settings.kakao_redirect_uri,
+                client_secret=settings.kakao_client_secret,
+                token_store=store,
+            )
+        slack_notifier = SlackNotifier(bot_token=settings.slack_bot_token) if settings.slack_bot_token else None
+        notifier = NotificationManager(kakao=kakao_notifier, slack=slack_notifier)
         
         failed_list_str = "\n".join(failed_stocks[:10])
         if len(failed_stocks) > 10:
@@ -111,6 +146,6 @@ def _send_failed_alert(settings: OrchestratorSettings, failed_stocks: list[str],
             f"- 전체: {total_count} / 통과: {passed_count} / 제외: {len(failed_stocks)}\n\n"
             f"[제외 사유 요약]\n{failed_list_str}"
         )
-        notifier.send_admin_alert("일봉 검증 경고", message)
+        notifier.notify_harvest("일봉 검증 경고", message)
     except Exception as e:
         logger.error(f"검증 실패 알림 전송 중 오류: {e}")

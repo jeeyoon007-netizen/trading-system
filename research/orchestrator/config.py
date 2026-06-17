@@ -38,6 +38,7 @@ ALLOWED_ENV_NAMES = {
     "KAKAO_ACCESS_TOKEN",
     "KAKAO_REFRESH_TOKEN",
     "STOCKPULSE_ORCHESTRATOR_ROOT",
+    "SLACK_BOT_TOKEN",
 }
 
 
@@ -78,6 +79,7 @@ class OrchestratorSettings:
     kakao_rest_api_key: str
     kakao_client_secret: str | None
     kakao_redirect_uri: str
+    slack_bot_token: str | None
 
     @classmethod
     def from_env(
@@ -180,6 +182,7 @@ class OrchestratorSettings:
                 "KAKAO_REDIRECT_URI",
                 "http://localhost:8765/oauth/kakao/callback",
             ),
+            slack_bot_token=os.getenv("SLACK_BOT_TOKEN"),
         )
 
 

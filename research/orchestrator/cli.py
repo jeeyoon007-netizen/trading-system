@@ -14,6 +14,8 @@ from zoneinfo import ZoneInfo
 from orchestrator.config import OrchestratorSettings
 from orchestrator.daily_validator import generate_manifest
 from orchestrator.kakao import KakaoNotifier, KakaoTokenStore
+from orchestrator.slack import SlackNotifier
+from orchestrator.notifier import NotificationManager
 from orchestrator.service import ResearchAutomationOrchestrator
 
 
@@ -30,6 +32,7 @@ def main() -> None:
     alert = subparsers.add_parser("alert")
     alert.add_argument("--title", required=True)
     alert.add_argument("--message", required=True)
+    alert.add_argument("--channel", default="#ops")
     subparsers.add_parser("daily-validate")
     args = parser.parse_args()
     settings = OrchestratorSettings.from_env(
@@ -40,14 +43,34 @@ def main() -> None:
         return
     if args.command == "alert":
         store = KakaoTokenStore(settings.state_root / "kakao_tokens.json")
-        notifier = KakaoNotifier(
-            rest_api_key=settings.kakao_rest_api_key,
-            redirect_uri=settings.kakao_redirect_uri,
-            client_secret=settings.kakao_client_secret,
-            token_store=store,
-        )
-        notifier.send_admin_alert(args.title, args.message)
-        print("Kakao 알림이 성공적으로 전송되었습니다.")
+        kakao_notifier = None
+        if settings.kakao_rest_api_key:
+            kakao_notifier = KakaoNotifier(
+                rest_api_key=settings.kakao_rest_api_key,
+                redirect_uri=settings.kakao_redirect_uri,
+                client_secret=settings.kakao_client_secret,
+                token_store=store,
+            )
+        slack_notifier = SlackNotifier(bot_token=settings.slack_bot_token) if settings.slack_bot_token else None
+        notifier = NotificationManager(kakao=kakao_notifier, slack=slack_notifier)
+        
+        # Route to appropriate channel using internal method if necessary, or just send to ops
+        if args.channel == "#critical":
+            notifier.notify_critical(args.title, args.message)
+        elif args.channel == "#harvest":
+            notifier.notify_harvest(args.title, args.message)
+        elif args.channel == "#daily-report":
+            notifier.notify_daily_report(args.title, args.message)
+        elif args.channel == "#paper":
+            notifier.notify_paper(args.title, args.message)
+        elif args.channel == "#research":
+            notifier.notify_research(args.title, args.message)
+        elif args.channel == "#security":
+            notifier.notify_security(args.title, args.message)
+        else:
+            notifier.notify_ops(args.title, args.message)
+            
+        print(f"알림이 성공적으로 전송되었습니다 (채널: {args.channel}).")
         return
     if args.command == "daily-validate":
         result = generate_manifest(settings)

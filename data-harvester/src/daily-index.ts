@@ -37,9 +37,9 @@ async function main(): Promise<void> {
   assertPaperOnlyEnvironment();
   const credentials = loadCredentials();
   
-  // For daily test, let's disable supabase & R2 uploads if any
+  // For daily test, let's disable supabase but enable R2 uploads
   const supabaseCredentials = null;
-  const r2Credentials = null;
+  const r2Credentials = loadR2Credentials();
   
   const client = new KisClient({ config, ...credentials });
   const store = createStore(config, supabaseCredentials, r2Credentials);
@@ -154,7 +154,7 @@ async function sendKakaoAlert(rootDir: string, title: string, message: string): 
   try {
     await execFileAsync(
       pythonPath,
-      ["-m", "orchestrator.cli", "alert", "--title", title, "--message", message],
+      ["-m", "orchestrator.cli", "alert", "--title", title, "--message", message, "--channel", "#harvest"],
       { 
         cwd: cliPath,
         env: { ...process.env, PYTHONIOENCODING: "utf-8" }
@@ -178,7 +178,7 @@ main().catch(async (error) => {
   try {
     await execFileAsync(
       pythonPath,
-      ["-m", "orchestrator.cli", "alert", "--title", "일봉 수집 실패", "--message", `KIS 일봉 데이터 수집기 실행 중 오류 발생:\n${errMsg}`],
+      ["-m", "orchestrator.cli", "alert", "--title", "일봉 수집 실패", "--message", `KIS 일봉 데이터 수집기 실행 중 오류 발생:\n${errMsg}`, "--channel", "#harvest"],
       { 
         cwd: cliPath,
         env: { ...process.env, PYTHONIOENCODING: "utf-8" }

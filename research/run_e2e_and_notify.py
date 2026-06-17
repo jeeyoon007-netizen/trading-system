@@ -15,6 +15,8 @@ sys.path.append(str(research_dir))
 
 from orchestrator.config import OrchestratorSettings
 from orchestrator.kakao import KakaoNotifier, KakaoTokenStore
+from orchestrator.slack import SlackNotifier
+from orchestrator.notifier import NotificationManager
 
 SEOUL = ZoneInfo("Asia/Seoul")
 
@@ -45,12 +47,16 @@ def main() -> None:
     # 2. 카카오 알림 설정 준비
     settings = OrchestratorSettings.from_env(research_root=research_dir)
     token_store = KakaoTokenStore(settings.state_root / "kakao_tokens.json")
-    notifier = KakaoNotifier(
-        rest_api_key=settings.kakao_rest_api_key,
-        redirect_uri=settings.kakao_redirect_uri,
-        client_secret=settings.kakao_client_secret,
-        token_store=token_store,
-    )
+    kakao_notifier = None
+    if settings.kakao_rest_api_key:
+        kakao_notifier = KakaoNotifier(
+            rest_api_key=settings.kakao_rest_api_key,
+            redirect_uri=settings.kakao_redirect_uri,
+            client_secret=settings.kakao_client_secret,
+            token_store=token_store,
+        )
+    slack_notifier = SlackNotifier(bot_token=settings.slack_bot_token) if settings.slack_bot_token else None
+    notifier = NotificationManager(kakao=kakao_notifier, slack=slack_notifier)
     
     now_str = datetime.now(SEOUL).strftime("%Y-%m-%d %H:%M:%S")
     
@@ -87,10 +93,10 @@ def main() -> None:
     
     # 5. 카카오톡 발송
     try:
-        notifier.send_admin_alert("모의투자 E2E 자동 테스트 결과", details)
-        print("카카오톡 알림 전송 완료!")
+        notifier.notify_paper("모의투자 E2E 자동 테스트 결과", details)
+        print("알림 전송 완료!")
     except Exception as e:
-        print(f"카카오톡 알림 전송 실패: {e}", file=sys.stderr)
+        print(f"알림 전송 실패: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":

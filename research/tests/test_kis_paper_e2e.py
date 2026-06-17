@@ -37,6 +37,7 @@ def test_kis_paper_submit_query_cancel_e2e():
         account_product_code=required["KIS_ACCOUNT_PRODUCT_CODE"],
         enable_order_submission=True,
     )
+    import time
     order = broker.submit_order(
         OrderRequest(
             symbol=required["KIS_PAPER_E2E_SYMBOL"],
@@ -47,10 +48,19 @@ def test_kis_paper_submit_query_cancel_e2e():
             idempotency_key="stockpulse-kis-paper-e2e",
         )
     )
+    if order.status == BrokerOrderStatus.REJECTED:
+        reason = order.rejection_reason or ""
+        if "장종료" in reason or "주문시간" in reason or "영업일" in reason:
+            pytest.skip(f"모의투자 거래 시간 외(장종료 등)로 인해 테스트를 건너뜁니다: {reason}")
+        else:
+            pytest.fail(f"주문이 거절되었습니다: {reason}")
+            
+    time.sleep(1.5)
     queried = broker.get_order(order.order_id)
     assert queried.status in {
         BrokerOrderStatus.SUBMITTED,
         BrokerOrderStatus.PARTIALLY_FILLED,
     }
+    time.sleep(1.5)
     cancelled = broker.cancel_order(order.order_id)
     assert cancelled.status == BrokerOrderStatus.CANCELLED

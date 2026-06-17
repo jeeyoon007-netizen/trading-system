@@ -77,14 +77,33 @@ class KISHttpTransport:
         }
         if body is not None:
             headers["hashkey"] = self._hashkey(body)
-        request = Request(
-            url,
-            data=payload,
-            headers=headers,
-            method=method,
-        )
-        with urlopen(request, timeout=self.timeout_seconds) as response:
-            result = json.loads(response.read().decode("utf-8"))
+        import urllib.error
+        import time
+
+        for attempt in range(5):
+            request = Request(
+                url,
+                data=payload,
+                headers=headers,
+                method=method,
+            )
+            try:
+                with urlopen(request, timeout=self.timeout_seconds) as response:
+                    result = json.loads(response.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                body_str = ""
+                try:
+                    body_str = exc.read().decode("utf-8")
+                except Exception:
+                    pass
+                if "EGW00201" in body_str or "EGW00133" in body_str or exc.code == 429 or (exc.code == 500 and "초당" in body_str) or (exc.code == 403 and "초당" in body_str):
+                    if attempt < 4:
+                        time.sleep(1.5)
+                        continue
+                raise urllib.error.HTTPError(
+                    exc.url, exc.code, f"{exc.msg} (Body: {body_str})", exc.hdrs, None
+                )
         if not isinstance(result, dict):
             raise ValueError("KIS response must be a JSON object")
         return result
@@ -179,17 +198,36 @@ class KISHttpTransport:
         body: dict[str, str],
         headers: dict[str, str] | None = None,
     ) -> dict[str, Any]:
-        request = Request(
-            f"{self.base_url}{path}",
-            data=json.dumps(body).encode("utf-8"),
-            headers={
-                "content-type": "application/json; charset=utf-8",
-                **(headers or {}),
-            },
-            method="POST",
-        )
-        with urlopen(request, timeout=self.timeout_seconds) as response:
-            result = json.loads(response.read().decode("utf-8"))
+        import urllib.error
+        import time
+
+        for attempt in range(5):
+            request = Request(
+                f"{self.base_url}{path}",
+                data=json.dumps(body).encode("utf-8"),
+                headers={
+                    "content-type": "application/json; charset=utf-8",
+                    **(headers or {}),
+                },
+                method="POST",
+            )
+            try:
+                with urlopen(request, timeout=self.timeout_seconds) as response:
+                    result = json.loads(response.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                body_str = ""
+                try:
+                    body_str = exc.read().decode("utf-8")
+                except Exception:
+                    pass
+                if "EGW00201" in body_str or "EGW00133" in body_str or exc.code == 429 or (exc.code == 500 and "초당" in body_str) or (exc.code == 403 and "초당" in body_str):
+                    if attempt < 4:
+                        time.sleep(1.5)
+                        continue
+                raise urllib.error.HTTPError(
+                    exc.url, exc.code, f"{exc.msg} (Body: {body_str})", exc.hdrs, None
+                )
         if not isinstance(result, dict):
             raise ValueError("KIS response must be a JSON object")
         return result
@@ -232,7 +270,7 @@ class KISPaperBroker:
             "ORD_UNPR": (
                 "0"
                 if request.order_type == "market"
-                else str(request.limit_price)
+                else str(int(round(request.limit_price)))
             ),
             "EXCG_ID_DVSN_CD": "KRX",
             "SLL_TYPE": "01" if request.side == OrderSide.SELL else "",

@@ -203,7 +203,7 @@ class SupabaseOperationalStore:
         api_key: str,
         access_token: str | None = None,
         timeout_seconds: float = 10.0,
-        on_alert: Callable[[str, str], None] | None = None,
+        notifier: Any | None = None,
     ) -> None:
         if not url or not api_key:
             raise ValueError("Supabase URL and API key are required")
@@ -211,14 +211,16 @@ class SupabaseOperationalStore:
         self.api_key = api_key
         self.access_token = access_token or api_key
         self.timeout_seconds = timeout_seconds
-        self.on_alert = on_alert
+        self.notifier = notifier
 
-        if self.on_alert is None:
+        if self.notifier is None:
             try:
                 import os
                 from pathlib import Path
                 from orchestrator.config import load_selective_env
                 from orchestrator.kakao import KakaoNotifier, KakaoTokenStore
+                from orchestrator.slack import SlackNotifier
+                from orchestrator.notifier import NotificationManager
 
                 # 현재 파일 기준 상위 디렉토리(research/)에서 .env 및 .env.paper 로드
                 root = Path(__file__).resolve().parents[1]
@@ -226,10 +228,11 @@ class SupabaseOperationalStore:
                 load_selective_env(root / ".env.paper")
 
                 kakao_key = os.getenv("KAKAO_REST_API_KEY")
+                kakao_notifier = None
                 if kakao_key:
                     state_root = root / "orchestrator_state"
                     store = KakaoTokenStore(state_root / "kakao_tokens.json")
-                    notifier = KakaoNotifier(
+                    kakao_notifier = KakaoNotifier(
                         rest_api_key=kakao_key,
                         redirect_uri=os.getenv(
                             "KAKAO_REDIRECT_URI",
@@ -238,7 +241,10 @@ class SupabaseOperationalStore:
                         client_secret=os.getenv("KAKAO_CLIENT_SECRET"),
                         token_store=store,
                     )
-                    self.on_alert = lambda title, msg: notifier.send_admin_alert(title, msg)
+                slack_token = os.getenv("SLACK_BOT_TOKEN")
+                slack_notifier = SlackNotifier(bot_token=slack_token) if slack_token else None
+                
+                self.notifier = NotificationManager(kakao=kakao_notifier, slack=slack_notifier)
             except Exception:
                 # 오류 발생 시 조용히 넘어감 (알림 연동 생략)
                 pass
@@ -410,7 +416,7 @@ class SupabaseOperationalStore:
                 "p_updated_at": order.updated_at.isoformat(),
             },
         )
-        if self.on_alert:
+        if self.notifier:
             try:
                 if order.status == BrokerOrderStatus.REJECTED:
                     title = f"주문 거부 알림 ({order.request.symbol})"
@@ -422,7 +428,7 @@ class SupabaseOperationalStore:
                         f"수량: {order.request.quantity}\n"
                         f"거부 사유: {order.rejection_reason or '없음'}"
                     )
-                    self.on_alert(title, msg)
+                    self.notifier.notify_paper(title, msg)
                 elif order.status == BrokerOrderStatus.FILLED:
                     title = f"주문 체결 완료 ({order.request.symbol})"
                     msg = (
@@ -433,7 +439,7 @@ class SupabaseOperationalStore:
                         f"체결 수량: {order.filled_quantity}\n"
                         f"체결 평균가: {f'{order.average_fill_price:,.0f}원' if order.average_fill_price else 'N/A'}"
                     )
-                    self.on_alert(title, msg)
+                    self.notifier.notify_paper(title, msg)
             except Exception:
                 pass
 
@@ -472,7 +478,7 @@ class SupabaseOperationalStore:
             body=event,
             prefer="return=minimal",
         )
-        if event["event_type"] == "error" and self.on_alert:
+        if event["event_type"] == "error" and self.notifier:
             title = f"엔진 에러 감지 ({event.get('symbol')})"
             msg = (
                 f"배포 ID: {event.get('deployment_id')}\n"
@@ -481,7 +487,7 @@ class SupabaseOperationalStore:
                 f"메시지: {event.get('message')}"
             )
             try:
-                self.on_alert(title, msg)
+                self.notifier.notify_critical(title, msg)
             except Exception:
                 pass
 

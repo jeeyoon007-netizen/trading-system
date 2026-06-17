@@ -15,6 +15,8 @@ from orchestrator.config import OrchestratorSettings
 from orchestrator.features import build_feature_dataset
 from orchestrator.guardrails import assert_paper_only_environment
 from orchestrator.kakao import KakaoNotifier, KakaoTokenStore
+from orchestrator.slack import SlackNotifier
+from orchestrator.notifier import NotificationManager
 from orchestrator.market_data import KisPaperSupplyClient, PyKrxSupplyClient
 from orchestrator.metadata import AutomationMetadataStore
 from orchestrator.r2 import R2Archive
@@ -52,12 +54,18 @@ class ResearchAutomationOrchestrator:
             settings.state_root / "kakao_tokens.json"
         )
         _seed_kakao_tokens(token_store)
-        self.notifier = notifier or KakaoNotifier(
-            rest_api_key=settings.kakao_rest_api_key,
-            redirect_uri=settings.kakao_redirect_uri,
-            client_secret=settings.kakao_client_secret,
-            token_store=token_store,
-        )
+        self.notifier = notifier
+        if self.notifier is None:
+            kakao_notifier = None
+            if settings.kakao_rest_api_key:
+                kakao_notifier = KakaoNotifier(
+                    rest_api_key=settings.kakao_rest_api_key,
+                    redirect_uri=settings.kakao_redirect_uri,
+                    client_secret=settings.kakao_client_secret,
+                    token_store=token_store,
+                )
+            slack_notifier = SlackNotifier(bot_token=settings.slack_bot_token) if settings.slack_bot_token else None
+            self.notifier = NotificationManager(kakao=kakao_notifier, slack=slack_notifier)
         self.champion = champion or ChampionManager(
             research_root=settings.research_root,
             supabase_url=settings.supabase_url,
@@ -148,6 +156,7 @@ class ResearchAutomationOrchestrator:
                         f"{qa['max_supply_error_rate']:.2%}"
                     ),
                     metadata_run_id=metadata_run_id,
+                    channel="#harvest",
                 )
             result = {
                 "status": "success",
@@ -177,7 +186,7 @@ class ResearchAutomationOrchestrator:
                 f"- 데이터 검증(QA): {qa_msg}\n"
                 f"- 전략 승격: {promo_msg}"
             )
-            self._alert("일간 프로세스 완료 보고", success_message, metadata_run_id=metadata_run_id)
+            self._alert("일간 프로세스 완료 보고", success_message, metadata_run_id=metadata_run_id, channel="#daily-report")
 
             return result
         except Exception as exc:
@@ -194,6 +203,7 @@ class ResearchAutomationOrchestrator:
                 "오케스트레이터 실패",
                 f"{type(exc).__name__}: {exc}",
                 metadata_run_id=metadata_run_id,
+                channel="#critical",
             )
             raise
 
@@ -295,9 +305,20 @@ class ResearchAutomationOrchestrator:
         message: str,
         *,
         metadata_run_id: str | None = None,
+        channel: str = "#ops",
     ) -> None:
         try:
-            self.notifier.send_admin_alert(title, message)
+            # NotificationManager._send_safe is internal, but NotificationManager routes by channel
+            if channel == "#critical":
+                self.notifier.notify_critical(title, message)
+            elif channel == "#harvest":
+                self.notifier.notify_harvest(title, message)
+            elif channel == "#daily-report":
+                self.notifier.notify_daily_report(title, message)
+            elif channel == "#research":
+                self.notifier.notify_research(title, message)
+            else:
+                self.notifier.notify_ops(title, message)
         except Exception as exc:
             if self.metadata and metadata_run_id:
                 try:
