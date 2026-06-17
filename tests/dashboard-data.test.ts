@@ -16,6 +16,7 @@ test("빈 운영 데이터를 empty 상태 모델로 만든다", () => {
     fills: [],
     positions: [],
     events: [],
+    audits: [],
   });
   assert.equal(data.activeDeployment, null);
   assert.deepEqual(data.orders, []);
@@ -36,6 +37,7 @@ test("heartbeat 임계값을 넘으면 stale로 분류한다", () => {
     fills: [],
     positions: [],
     events: [],
+    audits: [],
   });
   assert.equal(data.engines[0].stale, true);
   assert.equal(data.engines[0].ageSeconds, 121);
@@ -71,6 +73,7 @@ test("rejected 주문의 오류 사유를 보존한다", () => {
     fills: [],
     positions: [],
     events: [],
+    audits: [],
   });
   assert.equal(data.orders[0].status, "rejected");
   assert.equal(data.orders[0].rejection_reason, "broker rejected");

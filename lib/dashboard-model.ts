@@ -8,6 +8,7 @@ import type {
   FillRow,
   OrderRow,
   PositionRow,
+  StrategyAuditRow,
 } from "./types";
 
 export interface DashboardSource {
@@ -21,6 +22,7 @@ export interface DashboardSource {
   fills: FillRow[];
   positions: PositionRow[];
   events: EngineEventRow[];
+  audits: StrategyAuditRow[];
 }
 
 export function buildDashboardData(source: DashboardSource): DashboardData {
@@ -54,6 +56,7 @@ export function buildDashboardData(source: DashboardSource): DashboardData {
     openPositions,
     closedPositions,
     events: source.events,
+    audits: source.audits,
     realizedPnl: closedPositions.reduce(
       (total, item) => total + item.realizedPnl,
       0,

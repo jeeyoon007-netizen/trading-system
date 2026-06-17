@@ -183,5 +183,6 @@ export function createPreviewData(now = new Date()): DashboardData {
     fills,
     positions,
     events,
+    audits: [],
   });
 }

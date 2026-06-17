@@ -43,6 +43,7 @@ test("빈 데이터의 주요 empty 상태를 렌더링한다", () => {
     fills: [],
     positions: [],
     events: [],
+    audits: [],
   });
   const html = renderToStaticMarkup(<Dashboard data={data} />);
   assert.match(html, /표시할 주문이 없습니다/);
